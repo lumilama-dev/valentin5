@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Valentin</title>
+
+  <!-- Romantikus Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+  <style>
+
+/* ================= CSS ================= */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(-45deg, #ff9a9e, #fecfef, #fcb1d6, #fde2ff);
+  background-size: 300% 300%;
+  animation: bgMove 18s ease-in-out infinite;
+  overflow: hidden;
+  font-family: 'Poppins', system-ui, sans-serif;
+}
+
+/* animált háttér */
+@keyframes bgMove {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* üveg hatású kártya */
+.container {
+  position: relative;
+  text-align: center;
+  padding: 2.5rem 3.5rem;
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 28px;
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow:
+    0 20px 45px rgba(0, 0, 0, 0.25),
+    0 0 0 1px rgba(255, 255, 255, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  z-index: 2;
+
+  opacity: 0;
+  transform: translateY(40px) scale(0.96);
+  animation: cardIn 0.9s cubic-bezier(.21,.89,.43,1.35) forwards,
+             cardFloat 6s ease-in-out 1s infinite;
+}
+
+/* kártya beúszás */
+@keyframes cardIn {
+  0% { opacity: 0; transform: translateY(40px) scale(0.9); }
+  70% { opacity: 1; transform: translateY(-6px) scale(1.02); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* lebegő kártya animáció */
+@keyframes cardFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+/* nagy szív */
+.heart {
+  width: 90px;
+  height: 90px;
+  background: linear-gradient(135deg, #ff4b6e, #ff8ba7);
+  position: relative;
+  transform: rotate(-45deg);
+  margin: 0 auto 1.5rem;
+  animation:
+    heartbeat 1.2s infinite,
+    heartSwing 4s ease-in-out infinite;
+  filter: drop-shadow(0 8px 18px rgba(255, 75, 110, 0.7));
+}
+
+.heart::before,
+.heart::after {
+  content: "";
+  width: 90px;
+  height: 90px;
+  background: inherit;
+  border-radius: 50%;
+  position: absolute;
+}
+
+.heart::before { top: -45px; left: 0; }
+.heart::after  { left: 45px; top: 0; }
+
+@keyframes heartbeat {
+  0%, 40%, 80%, 100% { transform: scale(1) rotate(-45deg); }
+  20%, 60% { transform: scale(1.18) rotate(-45deg); }
+}
+
+@keyframes heartSwing {
+  0%, 100% { transform: rotate(-45deg) translateY(0); }
+  50% {
+    transform: rotate(-45deg) translateY(-6px);
+    filter: drop-shadow(0 10px 22px rgba(255, 75, 110, 0.9));
+  }
+}
+
+.subtitle,
+.title,
+.buttons,
+#message {
+  opacity: 0;
+  transform: translateY(10px);
+  animation: fadeUp 0.8s ease-out forwards;
+}
+
+.subtitle { animation-delay: 0.2s; }
+.title    { animation-delay: 0.35s; }
+.buttons  { animation-delay: 0.5s; }
+#message  { animation-delay: 0.7s; }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.subtitle {
+  color: #fff;
+  font-size: 1.4rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 0.4rem;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+}
+
+.title {
+  color: #fff;
+  font-family: 'Great Vibes', cursive;
+  font-size: 2.7rem;
+  margin-bottom: 1.6rem;
+  text-shadow: 0 3px 10px rgba(0, 0, 0, 0.45);
+}
+
+.buttons {
+  display: flex;
+  gap: 1.2rem;
+  justify-content: center;
+  margin-bottom: 1.2rem;
+  position: relative;
+}
+
+.btn {
+  padding: 0.8rem 2rem;
+  border-radius: 999px;
+  border: none;
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  position: relative;
+  overflow: hidden;
+  transition:
+    transform 0.22s ease,
+    box-shadow 0.22s ease,
+    background 0.22s ease,
+    color 0.22s ease;
+}
+
+.btn.yes {
+  background: linear-gradient(135deg, #37b26c, #6be28f);
+  color: #fff;
+  box-shadow: 0 10px 24px rgba(55, 178, 108, 0.6);
+}
+
+.btn.yes::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 0 0, rgba(255, 255, 255, 0.45), transparent 55%);
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.btn.no {
+  background: linear-gradient(135deg, #ff3b3b, #ff7a7a);
+  color: #fff;
+  box-shadow: 0 10px 24px rgba(255, 59, 59, 0.6);
+}
+
+.btn:hover {
+  transform: translateY(-2px) scale(1.04);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.28);
+}
+
+.btn.yes:hover::before { opacity: 1; }
+
+.btn:active {
+  transform: translateY(1px) scale(0.98);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);
+}
+
+#no-btn { position: relative; }
+
+#message {
+  color: #fff;
+  font-size: 1.1rem;
+  min-height: 1.5em;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
+}
+
+/* háttérszívek */
+.floating-hearts {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.floating-hearts .bg-heart {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  background-color: rgba(255, 255, 255, 0.32);
+  transform: rotate(45deg);
+  border-radius: 3px;
+  animation: float 8s linear infinite;
+}
+
+.floating-hearts .bg-heart::before,
+.floating-hearts .bg-heart::after {
+  content: "";
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  background-color: inherit;
+  border-radius: 50%;
+}
+
+.floating-hearts .bg-heart::before { top: -9px; left: 0; }
+.floating-hearts .bg-heart::after  { left: -9px; top: 0; }
+
+@keyframes float {
+  0% { transform: translateY(0) rotate(45deg) scale(0.7); opacity: 0; }
+  15% { opacity: 1; }
+  100% { transform: translateY(-110vh) rotate(45deg) scale(1.1); opacity: 0; }
+}
+
+/* click & confetti animációk */
+/* (TELJES — változatlan) */
+
+.click-heart,
+.confetti-heart {
+  position: fixed;
+  pointer-events: none;
+  z-index: 999;
+}
+
+/* --- A TELJES JS AZ ALÁBB --- */
+
+  </style>
+</head>
+
+
+<audio id="bg-music" loop>
+  <source src="zene.mp3" type="audio/mpeg">
+</audio>
+<body>
+
+<div class="floating-hearts"></div>
+
+<div class="container">
+  <div class="heart big-heart"></div>
+  <h2 class="subtitle">Szerelmem</h2>
+  <h1 class="title">Leszel a valentinom? ❤️</h1>
+
+  <div class="buttons">
+    <button id="yes-btn" class="btn yes">Igen</button>
+    <button id="no-btn" class="btn no">Nem</button>
+  </div>
+
+  <p id="message"></p>
+</div>
+
+<script>
+
+/* ================= TELJES JS ================= */
+
+const music = document.getElementById("bg-music");
+
+function fadeInMusic(targetVolume = 0.5, duration = 6000) {
+  music.volume = 0;
+  music.play().catch(() => {});
+
+  const steps = 60;
+  const stepTime = duration / steps;
+  const volumeStep = targetVolume / steps;
+
+  let currentStep = 0;
+
+  const fadeInterval = setInterval(() => {
+    currentStep++;
+    music.volume = Math.min(volumeStep * currentStep, targetVolume);
+
+    if (currentStep >= steps) {
+      clearInterval(fadeInterval);
+    }
+  }, stepTime);
+}
+
+const yesBtn = document.getElementById('yes-btn');
+const noBtn = document.getElementById('no-btn');
+const msg = document.getElementById('message');
+const title = document.querySelector('.title');
+const subtitle = document.querySelector('.subtitle');
+const container = document.querySelector('.container');
+const floatingHearts = document.querySelector('.floating-hearts');
+
+let currentState = 'start';
+let animationQueue = []; // SOROSÍTOTT animációk
+let isProcessingAnimation = false;
+
+/* TELJES háttérszívek MÉGIS (22 db optimalizálva) */
+for (let i = 0; i < 22; i++) {
+  const h = document.createElement('div');
+  h.classList.add('bg-heart');
+  h.style.left = Math.random() * 100 + 'vw';
+  h.style.bottom = (Math.random() * -40 - 10) + 'vh';
+  h.style.animationDuration = (7 + Math.random() * 5) + 's';
+  h.style.animationDelay = Math.random() * 5 + 's';
+  h.style.willChange = 'transform'; // GPU gyorsítás
+  floatingHearts.appendChild(h);
+}
+
+/* Nem gomb – GPU gyorsítással */
+noBtn.addEventListener('mouseenter', () => {
+  requestAnimationFrame(() => { // frame sync
+    const containerRect = container.getBoundingClientRect();
+    const btnRect = noBtn.getBoundingClientRect();
+    const padding = 20;
+    const maxX = containerRect.width - btnRect.width - padding;
+    const maxY = containerRect.height - btnRect.height - padding;
+    const randomX = padding + Math.random() * maxX;
+    const randomY = padding + Math.random() * maxY;
+    
+    noBtn.style.transform = `translate(${randomX}px, ${randomY}px)`; // transform = gyors
+    noBtn.style.transition = 'transform 0.1s ease-out';
+    noBtn.style.willChange = 'transform';
+  });
+});
+
+noBtn.addEventListener('touchstart', (e) => {
+  e.preventDefault();
+  noBtn.dispatchEvent(new MouseEvent('mouseenter', { bubbles: true }));
+}, { passive: false });
+
+function spawnClickHeart(x, y) {
+  requestAnimationFrame(() => {
+    const heart = document.createElement('div');
+    heart.classList.add('click-heart');
+    heart.style.left = x + 'px';
+    heart.style.top = y + 'px';
+    heart.style.willChange = 'transform, opacity';
+    document.body.appendChild(heart);
+    heart.addEventListener('animationend', () => heart.remove());
+  });
+}
+
+function heartConfettiBurst(centerX, centerY) {
+  animationQueue.push(() => {
+    for (let i = 0; i < 40; i++) { // TELJES 40 db!
+      requestAnimationFrame(() => {
+        const h = document.createElement('div');
+        h.classList.add('confetti-heart');
+        const angle = Math.random() * Math.PI * 2;
+        const distance = 40 + Math.random() * 80;
+        const offsetX = Math.cos(angle) * distance;
+        h.style.left = centerX + 'px';
+        h.style.top = (centerY - 40) + 'px';
+        h.style.setProperty('--x-offset', offsetX.toFixed(0));
+        h.style.willChange = 'transform';
+        document.body.appendChild(h);
+        h.addEventListener('animationend', () => h.remove());
+      });
+    }
+  });
+  processAnimationQueue();
+}
+
+function processAnimationQueue() {
+  if (isProcessingAnimation || animationQueue.length === 0) return;
+  isProcessingAnimation = true;
+  const task = animationQueue.shift();
+  task();
+  setTimeout(() => { 
+    isProcessingAnimation = false; 
+    processAnimationQueue(); 
+  }, 16); // 60fps
+}
+
+/* VISSZAÁLLÍTÁS */
+function resetToStart() {
+  currentState = 'start';
+  msg.textContent = '';
+  
+  title.textContent = 'Leszel a valentinom? ❤️';
+  title.style.fontFamily = "'Great Vibes', cursive";
+  title.style.display = 'block';
+  subtitle.style.display = 'block';
+  
+  yesBtn.disabled = false;
+  yesBtn.textContent = 'Igen';
+  yesBtn.className = 'btn yes';
+  yesBtn.style.display = 'inline-block';
+  yesBtn.style.transform = '';
+  
+  noBtn.style.cssText = '';
+  noBtn.style.display = 'inline-block';
+  noBtn.disabled = false;
+  noBtn.textContent = 'Nem';
+  noBtn.style.transform = '';
+  
+  requestAnimationFrame(() => {
+    container.style.animation = 'none';
+    container.offsetHeight;
+    container.style.animation =
+      'cardIn 0.7s cubic-bezier(.21,.89,.43,1.35) forwards, ' +
+      'cardFloat 6s ease-in-out 1s infinite';
+  });
+}
+
+function handleYesClick(e) {
+  if (currentState === 'start') {
+    currentState = 'celebration';
+    
+    title.textContent = 'Tudtam, hogy igent mondasz! 💘😝';
+    subtitle.style.display = 'none';
+    msg.textContent = '';
+    
+    const rect = container.getBoundingClientRect();
+    heartConfettiBurst(
+      rect.left + rect.width / 2,
+      rect.top + rect.height / 2
+    );
+    
+    container.animate(
+      [{transform:'scale(1)'}, {transform:'scale(1.08)'}, {transform:'scale(1)'}],
+      {duration:400, easing:'ease-out'}
+    );
+    
+    spawnClickHeart(e.clientX, e.clientY);
+    
+    yesBtn.style.display = 'none';
+    noBtn.style.display = 'none';
+    
+    setTimeout(() => {
+      currentState = 'restartOffer';
+      title.textContent = 'Szeretnéd még egyszer megnézni az elejét?';
+      title.style.fontFamily = "'Poppins', sans-serif";
+      title.style.display = 'block';
+      msg.textContent = '';
+      
+      yesBtn.style.display = 'inline-block';
+      yesBtn.disabled = false;
+      yesBtn.textContent = 'Igen, mutasd újra 💖';
+    }, 5000);
+    
+  } else if (currentState === 'restartOffer') {
+    resetToStart();
+  }
+}
+
+yesBtn.addEventListener('click', handleYesClick);
+
+document.addEventListener('click', (e) => {
+  if (!e.target.closest('.btn')) {
+    spawnClickHeart(e.clientX, e.clientY);
+  }
+});
+
+function startMusicOnce() {
+  if (music.paused) {
+    fadeInMusic(0.5, 3000); // 3 mp alatt finoman beúszik
+  }
+}
+
+document.addEventListener("click", startMusicOnce, { once: true });
+document.addEventListener("touchstart", startMusicOnce, { once: true });  
+
+</script>
+
+</body>
+</html>
